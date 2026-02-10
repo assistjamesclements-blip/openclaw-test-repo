@@ -3,46 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>React Hello World</title>
+  <title>Name List App</title>
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+    #root {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+  </style>
 </head>
 <body>
   <div id="root"></div>
 
   <script type="text/babel">
-    function HelloWorld() {
-      const [message, setMessage] = React.useState('');
+    function NameList() {
+      const [names, setNames] = React.useState([]);
+      const [firstName, setFirstName] = React.useState('');
+      const [lastName, setLastName] = React.useState('');
 
-      const handleClick = () => {
-        setMessage('Hello World!');
+      const handleAddName = () => {
+        if (firstName.trim() && lastName.trim()) {
+          setNames([...names, { first: firstName, last: lastName }]);
+          setFirstName('');
+          setLastName('');
+        }
+      };
+
+      const handleRemove = (index) => {
+        setNames(names.filter((_, i) => i !== index));
       };
 
       return (
-        <div style={{ textAlign: 'center', marginTop: '50px' }}>
-          <h1>React App</h1>
-          <button 
-            onClick={handleClick}
-            style={{
-              padding: '10px 20px',
-              fontSize: '16px',
-              cursor: 'pointer',
-              backgroundColor: '#007bff',
-              color: 'white',
-              border: 'none',
-              borderRadius: '5px'
-            }}
-          >
-            Click Me
-          </button>
-          {message && <p style={{ marginTop: '20px', fontSize: '24px' }}>{message}</p>}
+        <div style={{ backgroundColor: 'white', padding: '30px', borderRadius: '8px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' }}>
+          <h1 style={{ textAlign: 'center', color: '#333' }}>Name List</h1>
+          
+          <div style={{ marginBottom: '20px' }}>
+            <input
+              type="text"
+              placeholder="First Name"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              style={{
+                padding: '10px',
+                marginRight: '10px',
+                fontSize: '14px',
+                borderRadius: '4px',
+                border: '1px solid #ddd',
+                width: '200px'
+              }}
+            />
+            <input
+              type="text"
+              placeholder="Last Name"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              style={{
+                padding: '10px',
+                marginRight: '10px',
+                fontSize: '14px',
+                borderRadius: '4px',
+                border: '1px solid #ddd',
+                width: '200px'
+              }}
+            />
+            <button
+              onClick={handleAddName}
+              style={{
+                padding: '10px 20px',
+                fontSize: '14px',
+                cursor: 'pointer',
+                backgroundColor: '#28a745',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px'
+              }}
+            >
+              Add Name
+            </button>
+          </div>
+
+          {names.length > 0 ? (
+            <ul style={{ listStyle: 'none', padding: 0 }}>
+              {names.map((name, index) => (
+                <li
+                  key={index}
+                  style={{
+                    padding: '10px',
+                    marginBottom: '8px',
+                    backgroundColor: '#f9f9f9',
+                    borderLeft: '4px solid #007bff',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center'
+                  }}
+                >
+                  <span>{name.first} {name.last}</span>
+                  <button
+                    onClick={() => handleRemove(index)}
+                    style={{
+                      padding: '5px 10px',
+                      backgroundColor: '#dc3545',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '3px',
+                      cursor: 'pointer',
+                      fontSize: '12px'
+                    }}
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p style={{ textAlign: 'center', color: '#999' }}>No names added yet.</p>
+          )}
         </div>
       );
     }
 
     const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<HelloWorld />);
+    root.render(<NameList />);
   </script>
 </body>
 </html>
